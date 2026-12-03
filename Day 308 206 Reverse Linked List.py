@@ -32,3 +32,16 @@ class Solution:
         return newHead
 #time complexity: O(n)
 #space complexity: O(n)
+
+#iteration
+class Solution:
+    def reverseList(self, head: ListNode) -> ListNode:
+        prev, curr = None, head
+        while curr:
+            temp = curr.next
+            curr.next = prev
+            prev = curr
+            curr = temp
+        return prev
+#time complexity: O(n)
+#space complexity: O(1)
