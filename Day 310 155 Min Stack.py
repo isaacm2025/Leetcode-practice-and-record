@@ -63,3 +63,23 @@ class MinStack:
         return mini
 #time complexity: O(n) getMin, O(1) push, pop, top
 #space complexity: O(n) getMin, O(n) push, pop, top
+
+
+#stack
+class MinStack:
+    def __init__(self):
+        self.stack = []
+        self.minStack = []
+    def push(self, val: int) -> None:
+        self.stack.append(val)
+        val = min(val, self.minStack[-1] if self.minStack else val)
+        self.minStack.append(val)
+    def pop(self) -> None:
+        self.stack.pop()
+        self.minStack.pop()
+    def top(self) -> int:
+        return self.stack[-1]
+    def getMin(self) -> int:
+        return self.minStack[-1]
+#time complexity: O(1)
+#space complexity: O(n)
