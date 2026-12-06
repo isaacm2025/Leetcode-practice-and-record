@@ -33,3 +33,23 @@ class Solution:
         return 1 + max(self.maxDepth(root.left), self.maxDepth(root.right))
 #time complexity: O(n)
 #space complexity: O(n) worst case, O(logn) average case
+
+#bfs
+from collections import deque
+class Solution:
+    def maxDepth(self, root: TreeNode) -> int:
+        q = deque()
+        if root:
+            q.append(root)
+        level = 0
+        while q:
+            for i in range(len(q)):
+                node = q.popleft()
+                if node.left:
+                    q.append(node.left)
+                if node.right:
+                    q.append(node.right)
+            level += 1
+        return level
+#time complexity: O(n)
+#space complexity: O(n) worst case, O(logn) average case
