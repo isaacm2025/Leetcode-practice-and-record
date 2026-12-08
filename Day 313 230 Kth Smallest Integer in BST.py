@@ -48,3 +48,24 @@ class Solution:
         return res[k - 1]
 #time complexity: O(nlogn)
 #space complexity: O(n)
+
+#inorder
+from typing import List
+class TreeNode:
+    def __init__(self, val = 0, left = None, right = None):
+        self.val = val
+        self.left = left
+        self.right = right
+class Solution:
+    def kthSmallest(self, root: TreeNode, k: int) -> int:
+        res = []
+        def dfs(node):
+            if not node:
+                return
+            dfs(node.left)
+            res.append(node.val)
+            dfs(node.right)
+        dfs(root)
+        return res[k - 1]
+#time complexity: O(n)
+#space complexity: O(n)
