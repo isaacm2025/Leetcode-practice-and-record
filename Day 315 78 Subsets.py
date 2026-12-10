@@ -35,3 +35,13 @@ class Solution:
         return res
 #time complexity: O(n * 2^n)
 #space complexity: O(n)
+
+#iterative
+class Solution:
+    def subsets(self, nums: List[int]) -> List[List[int]]:
+        res = [[]]
+        for num in nums:
+            res += [subset + [num] for subset in res]
+        return res
+#time complexity: O(n * 2^n)
+#space complexity: O(n * 2^n)
