@@ -39,3 +39,18 @@ class Solution:
         return res
 #time complexity: O(4^n / sqrt(n))
 #space complexity: O(n)
+
+
+#dp
+class Solution:
+    def generateParenthesis(self, n: int) -> List[str]:
+        res = [[] for _ in range(n + 1)]
+        res[0].append('')
+        for k in range(n + 1):
+            for i in range(k):
+                for left in res[i]:
+                    for right in res[k - i - 1]:
+                        res[k].append('(' + left + ')' + right)
+        return res[-1]  
+#time complexity: O(4^n / sqrt(n))
+#space complexity: O(4^n / sqrt(n))
