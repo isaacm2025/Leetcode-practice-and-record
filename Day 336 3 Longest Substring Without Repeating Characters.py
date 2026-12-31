@@ -39,3 +39,19 @@ class Solution:
         return res
 #time complexity: O(n) where n is the length of s
 #space complexity: O(n) where n is the length of s
+
+#op
+from collections import defaultdict
+class Solution:
+    def length(self, s: str) -> int:
+        mp = {}
+        l = 0
+        res = 0
+        for r in range(len(s)):
+            if s[r] in mp:
+                l = max(mp[s[r]], l)
+            mp[s[r]] = r + 1
+            res = max(res, r - l + 1)
+        return res
+#time complexity: O(n) where n is the length of s
+#space complexity: O(n) where n is the length of s
