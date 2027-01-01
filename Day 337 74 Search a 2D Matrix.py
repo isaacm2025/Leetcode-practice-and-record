@@ -39,3 +39,22 @@ class Solution:
         return False
 #time complexity: O(m * n) where m is the number of rows and n is the number of columns
 #space complexity: O(1)
+
+#bs
+from typing import List
+class Solution:
+    def search(self, matrix: List[List[int]], target: int) -> bool:
+        ROWS, COLS = len(matrix), len(matrix[0])
+        l, r = 0, ROWS * COLS - 1
+        while l <= r:
+            m = l + (r - l) // 2
+            row, col = m // COLS, m % COLS
+            if target > matrix[row][col]:
+                l = m + 1
+            elif target < matrix[row][col]:
+                r = m - 1
+            else:
+                return True
+        return False
+#time complexity: O(log(m * n)) where m is the number of rows and n is the number of columns
+#space complexity: O(1)
